@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>harness-ai — Documentation</title>
+  <meta name="description" content="Official documentation for harness-ai: local, sandboxed coding agent harness for browser web-chat UIs (Qwen 3.8, Open WebUI, DeepSeek, Gemini) in VS Code and terminal." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview">
+        <span>harness-ai</span>
+        <span class="ver">v4.6.0</span>
+      </a>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" class="active">EN</button>
+          <button type="button" data-set-lang="pl">PL</button>
+        </div>
+        <button type="button" class="btn-sm" id="themeToggle">Dark</button>
+        <a class="btn-sm" href="https://github.com/damiantomczyszyn/harness-ai/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a class="btn-sm" href="https://github.com/damiantomczyszyn/harness-ai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group">
+        <div class="nav-group-title"><span class="lang-en">Getting Started</span><span class="lang-pl">Pierwsze kroki</span></div>
+        <nav>
+          <a href="#overview"><span class="lang-en">Overview</span><span class="lang-pl">Przegląd</span></a>
+          <a href="#installation"><span class="lang-en">Installation</span><span class="lang-pl">Instalacja</span></a>
+          <a href="#quickstart"><span class="lang-en">Quickstart</span><span class="lang-pl">Szybki start</span></a>
+        </nav>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><span class="lang-en">Guides</span><span class="lang-pl">Przewodniki</span></div>
+        <nav>
+          <a href="#workflow"><span class="lang-en">Terminal &amp; VS Code UX</span><span class="lang-pl">Terminal i VS Code</span></a>
+          <a href="#dual-chat"><span class="lang-en">Dual-Chat &amp; Criteria</span><span class="lang-pl">Dual-Chat i kryteria</span></a>
+          <a href="#architecture"><span class="lang-en">Architecture</span><span class="lang-pl">Architektura</span></a>
+        </nav>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><span class="lang-en">Reference</span><span class="lang-pl">Referencja</span></div>
+        <nav>
+          <a href="#protocol"><span class="lang-en">Tool Protocol &amp; API</span><span class="lang-pl">Protokół narzędzi i API</span></a>
+          <a href="#licenses"><span class="lang-en">Runtime &amp; Licenses</span><span class="lang-pl">Środowisko i licencje</span></a>
+        </nav>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><span class="lang-en">Playgrounds</span><span class="lang-pl">Interaktywne narzędzia</span></div>
+        <nav>
+          <a href="#builder"><span class="lang-en">CLI Command Builder</span><span class="lang-pl">Generator komend CLI</span></a>
+          <a href="#sandbox-demo"><span class="lang-en">Sandbox Simulator</span><span class="lang-pl">Symulator sandboxa</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <main>
+      <!-- OVERVIEW -->
+      <section id="overview">
+        <h1>harness-ai</h1>
+        <p class="lead">
+          <span class="lang-en">Local, sandboxed coding agent harness for browser web-chat UIs — connecting self-hosted <strong>Qwen 3.8</strong>, <strong>Open WebUI</strong>, <strong>DeepSeek</strong>, or <strong>Google Gemini</strong> to a single local workspace in VS Code and the terminal.</span>
+          <span class="lang-pl">Lokalny, izolowany harness agentowy dla przeglądarkowych czatów AI — łączący hostowanego <strong>Qwena 3.8</strong>, <strong>Open WebUI</strong>, <strong>DeepSeek</strong> lub <strong>Google Gemini</strong> z pojedynczym katalogiem projektu w VS Code i terminalu.</span>
+        </p>
+        <div class="badges">
+          <span class="badge">release<strong>v4.6.0</strong></span>
+          <span class="badge">python<strong>3.10+</strong></span>
+          <span class="badge">transport<strong>127.0.0.1 CDP</strong></span>
+          <span class="badge">vsix deps<strong>0 npm / 0 Python</strong></span>
+          <span class="badge">license<strong>MIT</strong></span>
+        </div>
+        <p>
+          <span class="lang-en"><code>harness-ai</code> runs an autonomous <em>inspect &rarr; edit &rarr; run tests &rarr; read logs &rarr; fix &rarr; verify</em> loop over local loopback Chrome DevTools Protocol (<code>127.0.0.1:9222</code>) without external APIs or telemetry. It supports <strong>Python</strong>, <strong>C# / .NET</strong>, <strong>PowerShell</strong>, and <strong>HTML / CSS / JS / TS</strong>.</span>
+          <span class="lang-pl"><code>harness-ai</code> prowadzi autonomiczną pętlę <em>analiza &rarr; edycja &rarr; testy &rarr; odczyt logów &rarr; poprawka &rarr; weryfikacja</em> przez lokalny port zwrotny Chrome DevTools Protocol (<code>127.0.0.1:9222</code>) bez zewnętrznych API i telemetrii. Obsługuje <strong>Python</strong>, <strong>C# / .NET</strong>, <strong>PowerShell</strong> oraz <strong>HTML / CSS / JS / TS</strong>.</span>
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-en">Edition</span><span class="lang-pl">Wariant</span></th>
+                <th><span class="lang-en">Requirements</span><span class="lang-pl">Wymagania</span></th>
+                <th><span class="lang-en">Scope</span><span class="lang-pl">Zakres</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Full Python CLI (<code>main</code>)</strong></td>
+                <td>Python 3.10+, <code>playwright</code></td>
+                <td><span class="lang-en">Modular package (<code>harness/</code>), <code>@file</code> mentions, <code>--plan</code>, <code>--lint-cmd</code>, custom slash commands, Dual-Chat <code>--until-approved</code>, checkpoints, HTML stats.</span><span class="lang-pl">Pakiet modułowy (<code>harness/</code>), wzmianki <code>@plik</code>, <code>--plan</code>, <code>--lint-cmd</code>, własne komendy slash, Dual-Chat <code>--until-approved</code>, checkpointy i statystyki HTML.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Standalone VS Code <code>.vsix</code></strong></td>
+                <td>VS Code + Edge/Chrome (<strong>0 Python, 0 npm</strong>)</td>
+                <td><span class="lang-en">Single ~50 KB offline package with native RFC 6455 WebSocket CDP client, per-hunk Diff + CodeLens review, Single &amp; Dual-Chat.</span><span class="lang-pl">Jeden plik ~50 KB z wbudowanym klientem WebSocket CDP (RFC 6455), recenzją bloków Diff + CodeLens oraz Single i Dual-Chat.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Branch <code>minimal-qwen</code></strong></td>
+                <td>Python 3.10+, <code>playwright</code></td>
+                <td><span class="lang-en">Single ~795-line script (<code>qwen_harness.py</code>) with continuous <code>--loop</code> and live AST <code>--audit</code>.</span><span class="lang-pl">Jeden plik (~795 linii, <code>qwen_harness.py</code>) z ciągłą pętlą <code>--loop</code> i inspekcją AST <code>--audit</code>.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INSTALLATION (TABBED) -->
+      <section id="installation">
+        <h2><span class="lang-en">Installation</span><span class="lang-pl">Instalacja</span></h2>
+        <div class="tabs" data-tab-group="install">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="cli">Full Python CLI (main)</button>
+            <button type="button" class="tab-btn" data-tab="vsix">VS Code .vsix (0 Python)</button>
+            <button type="button" class="tab-btn" data-tab="minimal">minimal-qwen (1 file)</button>
+          </div>
+          <div class="tab-panel active" data-panel="cli">
+            <p><span class="lang-en">Clone the repository and install the single runtime dependency into an isolated virtual environment:</span><span class="lang-pl">Sklonuj repozytorium i zainstaluj jedyną zależność w izolowanym środowisku wirtualnym:</span></p>
+            <div class="code-box">
+              <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>git clone https://github.com/damiantomczyszyn/harness-ai.git
+cd harness-ai
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="vsix">
+            <p><span class="lang-en">Download <code>harness-ai-vscode-4.6.0.vsix</code> from <a href="https://github.com/damiantomczyszyn/harness-ai/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and install directly into VS Code:</span><span class="lang-pl">Pobierz <code>harness-ai-vscode-4.6.0.vsix</code> z <a href="https://github.com/damiantomczyszyn/harness-ai/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> i zainstaluj w VS Code:</span></p>
+            <div class="code-box">
+              <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>code --install-extension .\harness-ai-vscode-4.6.0.vsix --force
+# Reload VS Code (Ctrl+Shift+P -> Developer: Reload Window) and open the Harness AI sidebar.</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="minimal">
+            <p><span class="lang-en">Clone only the lightweight single-file branch:</span><span class="lang-pl">Sklonuj wyłącznie odchudzoną, jednoplikową gałąź:</span></p>
+            <div class="code-box">
+              <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>git clone -b minimal-qwen --single-branch https://github.com/damiantomczyszyn/harness-ai.git C:\Tools\qwen-harness
+cd C:\Tools\qwen-harness
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\run.ps1 --audit</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <span class="lang-en"><code>playwright install</code> is not needed. <code>harness-ai</code> connects over loopback CDP to your existing local Edge or Chrome installation.</span>
+          <span class="lang-pl">Nie musisz uruchamiać <code>playwright install</code>. <code>harness-ai</code> podłącza się przez lokalny port CDP do już zainstalowanego Edge lub Chrome.</span>
+        </div>
+      </section>
+
+      <!-- QUICKSTART -->
+      <section id="quickstart">
+        <h2><span class="lang-en">Quickstart</span><span class="lang-pl">Szybki start</span></h2>
+        <div class="code-box">
+          <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+<pre># 1. Verify environment and dependencies
+.\harness.ps1 doctor
+.\harness.ps1 compliance
+
+# 2. Launch an isolated Edge CDP profile and verify selectors (0 messages sent)
+.\harness.ps1 browser deepseek
+.\harness.ps1 check deepseek
+
+# 3. Auto-detect selectors for a custom self-hosted WebUI (Shadow DOM / iframe supported)
+.\harness.ps1 probe qwen --url https://qwen.local --save-profile qwen
+
+# 4. Run on a project with pre-done test verification and post-edit lint hook
+.\harness.ps1 run C:\Work\Project --profile deepseek --test-cmd "pytest -q" --auto-verify --lint-cmd "python -m py_compile {file}"</pre>
+        </div>
+
+        <div class="admonition tip">
+          <div class="admonition-title">Tip</div>
+          <span class="lang-en">Run <code>.\harness.ps1 init C:\Work\Project</code> to scaffold <code>.harness.json</code>, <code>CRITERIA.md</code>, and <code>.vscode/tasks.json</code> tailored to detected project languages.</span>
+          <span class="lang-pl">Uruchom <code>.\harness.ps1 init C:\Work\Project</code>, aby wygenerować <code>.harness.json</code>, <code>CRITERIA.md</code> oraz <code>.vscode/tasks.json</code> dopasowane do wykrytych języków projektu.</span>
+        </div>
+      </section>
+
+      <!-- WORKFLOW -->
+      <section id="workflow">
+        <h2><span class="lang-en">Terminal &amp; VS Code Workflow</span><span class="lang-pl">Praca w terminalu i VS Code</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-en">Feature</span><span class="lang-pl">Funkcja</span></th>
+                <th><span class="lang-en">Usage</span><span class="lang-pl">Użycie</span></th>
+                <th><span class="lang-en">Behavior</span><span class="lang-pl">Działanie</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lang-en">Inline file mentions</span><span class="lang-pl">Wzmianki plików</span></td>
+                <td><code>@src/calc.py</code></td>
+                <td><span class="lang-en">Validated by <code>safe_path()</code>, redacted, and attached immediately to the prompt.</span><span class="lang-pl">Walidowane przez <code>safe_path()</code>, z maskowaniem tokenów i natychmiastowym dołączeniem do promptu.</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-en">Plan Mode</span><span class="lang-pl">Tryb planowania</span></td>
+                <td><code>--plan</code> / <code>/plan [on|off]</code></td>
+                <td><span class="lang-en">Read-only exploration and step-by-step planning; restores previous policy on <code>/plan off</code>.</span><span class="lang-pl">Analiza i plan krok po kroku przy blokadzie zapisu; <code>/plan off</code> przywraca poprzednią politykę.</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-en">Post-edit lint hook</span><span class="lang-pl">Hook post-edit</span></td>
+                <td><code>--lint-cmd "ruff check {file}"</code></td>
+                <td><span class="lang-en">Runs automatically after every write/replace and returns failures directly to the model.</span><span class="lang-pl">Uruchamia się automatycznie po każdej edycji i oddaje ewentualne błędy wprost do modelu.</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-en">Custom commands</span><span class="lang-pl">Własne komendy</span></td>
+                <td><code>.harness/commands/*.md</code></td>
+                <td><span class="lang-en">Markdown prompt templates with <code>$ARGUMENTS</code> (also scans <code>.qwen/commands/</code> &amp; <code>.claude/commands/</code>).</span><span class="lang-pl">Szablony Markdown z podstawianiem <code>$ARGUMENTS</code> (również <code>.qwen/commands/</code> i <code>.claude/commands/</code>).</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-en">Per-hunk VS Code review</span><span class="lang-pl">Recenzja bloków w VS Code</span></td>
+                <td><em>Preview Diff + CodeLens</em></td>
+                <td><span class="lang-en">Files on disk remain untouched while CodeLens offers <code>Accept hunk</code> / <code>Reject hunk</code> / <code>Diff</code> (optionally scoped by <code>--only-file</code>).</span><span class="lang-pl">Dysk pozostaje nietknięty, a edytor pokazuje przyciski CodeLens <code>Zaakceptuj blok</code> / <code>Odrzuć blok</code> / <code>Diff</code> (z opcjonalnym <code>--only-file</code>).</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-en">Project memory</span><span class="lang-pl">Pamięć projektu</span></td>
+                <td><code>HARNESS.md</code> / <code>QWEN.md</code> / <code>CLAUDE.md</code></td>
+                <td><span class="lang-en">Auto-loaded into the system prompt and write-protected from agent edits. Inspect via <code>/memory</code>.</span><span class="lang-pl">Automatycznie wczytywane do promptu systemowego i chronione przed edycją agenta. Podgląd: <code>/memory</code>.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DUAL-CHAT -->
+      <section id="dual-chat">
+        <h2><span class="lang-en">Dual-Chat &amp; Acceptance Criteria</span><span class="lang-pl">Dual-Chat i kryteria akceptacji</span></h2>
+        <p>
+          <span class="lang-en">Dual-Chat coordinates two independent browser tabs (or two browser windows via <code>--judge-cdp</code>): the <strong>Developer</strong> edits implementation files, while the <strong>Judge/Tester</strong> writes independent tests (restricted to test files by default), runs them, and validates every criterion in <code>CRITERIA.md</code>.</span>
+          <span class="lang-pl">Dual-Chat koordynuje dwie niezależne karty przeglądarki (lub dwa okna przez <code>--judge-cdp</code>): <strong>Developer</strong> implementuje zmiany, a <strong>Sędzia/Tester</strong> dopisuje niezależne testy (domyślnie ograniczony wyłącznie do plików testowych), uruchamia je i weryfikuje każde założenie z <code>CRITERIA.md</code>.</span>
+        </p>
+        <div class="code-box">
+          <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>.\harness.ps1 dual C:\Work\Project --preset deepseek-dual `
+  --until-approved --max-stagnation-rounds 3 `
+  --criteria "All unit and PowerShell tests exit with code 0" `
+  --criteria "Edge cases (0, negative values, empty input) covered by tests" `
+  --auto-commit --auto-commit-branch harness/work `
+  --dual-report dual_report.md</pre>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE -->
+      <section id="architecture">
+        <h2><span class="lang-en">Architecture</span><span class="lang-pl">Architektura</span></h2>
+        <div class="code-box">
+          <div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>VS Code Sidebar / PowerShell CLI
+  ├── Standalone Native Engine  (vscode-extension/native/*.js — Node.js stdlib, 0 npm, 0 Python)
+  └── Open-Source Python Engine (web_agent_harness.py -> harness/* | minimal/qwen_mini_harness.py)
+                │
+                │  Loopback WebSocket CDP (127.0.0.1:9222 only)
+                ▼
+Isolated Edge / Chrome Profile (--user-data-dir=.web_agent_harness/browser-profile)
+                │
+                │  Standard browser HTTPS session
+                ▼
+Self-hosted Qwen 3.8  |  Open WebUI (Docker)  |  DeepSeek  |  Google Gemini</pre>
+        </div>
+      </section>
+
+      <!-- PROTOCOL & PYTHON API -->
+      <section id="protocol">
+        <h2><span class="lang-en">Tool Protocol &amp; Python API</span><span class="lang-pl">Protokół narzędzi i Python API</span></h2>
+        <p>
+          <span class="lang-en">Each model response emits one JSON action block (read from <code>&lt;pre&gt;</code> via <code>textContent</code> to preserve indentation and <code>__name__</code>) or a native Qwen <code>&lt;tool_call&gt;</code> tag:</span>
+          <span class="lang-pl">Każda odpowiedź modelu zwraca jeden blok JSON (odczytywany z <code>&lt;pre&gt;</code> przez <code>textContent</code> dla zachowania wcięć i <code>__name__</code>) albo natywny tag Qwen <code>&lt;tool_call&gt;</code>:</span>
+        </p>
+        <div class="code-box">
+          <div class="code-head"><span>json</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>{"tool": "replace_in_file", "args": {"path": "calc.py", "old_str": "return a * b", "new_str": "return a ** b"}}</pre>
+        </div>
+        <h3>Python API</h3>
+        <div class="code-box">
+          <div class="code-head"><span>python</span><button type="button" class="copy-btn">Copy</button></div>
+<pre>from pathlib import Path
+from harness.config import load_profiles, config_from_profile
+from harness.sandbox import WorkspaceSandbox
+from harness.ux import expand_at_mentions
+
+profiles = load_profiles(Path("profiles.json"))
+cfg = config_from_profile("qwen", profiles, overrides={"url": "https://qwen.local"})
+
+sandbox = WorkspaceSandbox(root=Path("."), cmd_policy="strict", allow_pwsh=True)
+listing = sandbox.dispatch("list_files", {"path": ".", "max_depth": 2})
+prompt, attached = expand_at_mentions("Inspect @src/calc.py and add tests", sandbox)</pre>
+        </div>
+      </section>
+
+      <!-- RUNTIME & LICENSES -->
+      <section id="licenses">
+        <h2><span class="lang-en">Runtime &amp; Licenses</span><span class="lang-pl">Środowisko uruchomieniowe i licencje</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-en">Component</span><span class="lang-pl">Komponent</span></th>
+                <th>SPDX</th>
+                <th><span class="lang-en">Notes</span><span class="lang-pl">Uwagi</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>harness-ai</code> + VS Code <code>.vsix</code></td>
+                <td><code>MIT</code></td>
+                <td><span class="lang-en">0 npm packages, 0 telemetry, loopback <code>127.0.0.1</code> only.</span><span class="lang-pl">0 paczek npm, 0 telemetrii, wyłącznie <code>127.0.0.1</code>.</span></td>
+              </tr>
+              <tr>
+                <td>Python 3 stdlib (CLI)</td>
+                <td><code>PSF-2.0</code></td>
+                <td><span class="lang-en">0 calls to <code>eval()</code> / <code>exec()</code> / <code>pickle</code>.</span><span class="lang-pl">0 wywołań <code>eval()</code> / <code>exec()</code> / <code>pickle</code>.</span></td>
+              </tr>
+              <tr>
+                <td><code>playwright</code> + <code>greenlet</code> (CLI)</td>
+                <td><code>Apache-2.0</code> / <code>MIT</code></td>
+                <td><span class="lang-en">Attaches via CDP to existing local Edge/Chrome.</span><span class="lang-pl">Łączy się przez CDP z lokalnym Edge/Chrome.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="admonition">
+          <div class="admonition-title"><span class="lang-en">Repository Documentation</span><span class="lang-pl">Dokumentacja w repozytorium</span></div>
+          <span class="lang-en"><a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/CLI_REFERENCE.md" target="_blank" rel="noopener">CLI &amp; API Reference</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener">Configuration</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/OPERATIONS.md" target="_blank" rel="noopener">Operations</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></span>
+          <span class="lang-pl"><a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/USER_MANUAL.md" target="_blank" rel="noopener">Instrukcja (USER_MANUAL.md)</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/CLI_REFERENCE.md" target="_blank" rel="noopener">Referencja CLI i API</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener">Konfiguracja</a> · <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architektura</a></span>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE PLAYGROUND 1: CLI COMMAND BUILDER -->
+      <section id="builder">
+        <h2><span class="lang-en">Playground: CLI Command Builder</span><span class="lang-pl">Narzędzie: Generator komend CLI</span></h2>
+        <p><span class="lang-en">Configure edition, approval mode, and command policy to assemble the exact PowerShell command:</span><span class="lang-pl">Wybierz wariant, tryb zatwierdzania i politykę komend — polecenie PowerShell aktualizuje się na żywo:</span></p>
+        <div class="tool-panel">
+          <div class="form-grid">
+            <div class="field">
+              <label for="bEdition"><span class="lang-en">Edition</span><span class="lang-pl">Wariant</span></label>
+              <select id="bEdition">
+                <option value="minimal-branch">minimal-qwen (1-file Python)</option>
+                <option value="full-single">Full CLI — Single-Chat</option>
+                <option value="full-dual">Full CLI — Dual-Chat (DEV+Judge)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bMode"><span class="lang-en">Approval Mode</span><span class="lang-pl">Tryb zatwierdzania</span></label>
+              <select id="bMode">
+                <option value="approve">Approve (manual y/N)</option>
+                <option value="turbo">TURBO (sandbox auto)</option>
+                <option value="plan">Plan Mode (--plan, read-only)</option>
+                <option value="copilot">Preview Diff (--dry-run)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bPolicy"><span class="lang-en">Command Policy</span><span class="lang-pl">Polityka komend</span></label>
+              <select id="bPolicy">
+                <option value="strict">strict (allowlist + manual PS)</option>
+                <option value="default">default</option>
+                <option value="readonly">readonly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bProfile"><span class="lang-en">Chat Profile</span><span class="lang-pl">Profil czatu</span></label>
+              <select id="bProfile">
+                <option value="qwen">qwen</option>
+                <option value="deepseek">deepseek</option>
+                <option value="gemini">gemini</option>
+                <option value="openwebui">openwebui</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bDomain"><span class="lang-en">Domain (Qwen)</span><span class="lang-pl">Domena (Qwen)</span></label>
+              <input id="bDomain" type="text" value="chat.local" />
+            </div>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="bPick" checked /> <code>--pick-tab(s)</code></label>
+            <label><input type="checkbox" id="bLoop" checked /> <code>--loop / --until-approved</code></label>
+            <label><input type="checkbox" id="bCommit" /> <code>--auto-commit</code></label>
+            <label><input type="checkbox" id="bLint" /> <code>--lint-cmd</code></label>
+            <label><input type="checkbox" id="bOnly" /> <code>--only-file</code></label>
+          </div>
+          <div class="code-box" style="margin:0;">
+            <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn">Copy</button></div>
+            <pre id="builderOutput"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE PLAYGROUND 2: SANDBOX SIMULATOR -->
+      <section id="sandbox-demo">
+        <h2><span class="lang-en">Playground: Sandbox Policy Simulator</span><span class="lang-pl">Narzędzie: Symulator reguł sandboxa</span></h2>
+        <p><span class="lang-en">Click a preset or type any path or shell command to test how <code>safe_path()</code> and <code>validate_command()</code> evaluate it:</span><span class="lang-pl">Kliknij przykład lub wpisz własną ścieżkę/komendę, aby sprawdzić ocenę przez <code>safe_path()</code> i <code>validate_command()</code>:</span></p>
+        <div class="tool-panel">
+          <div class="chips">
+            <button type="button" class="chip" data-sample="src/calc.py">src/calc.py</button>
+            <button type="button" class="chip" data-sample="../.env">../.env</button>
+            <button type="button" class="chip" data-sample="app.py:ads">app.py:ads</button>
+            <button type="button" class="chip" data-sample="pytest -q">pytest -q</button>
+            <button type="button" class="chip" data-sample="dotnet test --nologo">dotnet test --nologo</button>
+            <button type="button" class="chip" data-sample="powershell -NoProfile -NonInteractive -File test.ps1">pwsh -File test.ps1</button>
+            <button type="button" class="chip" data-sample="powershell -NoProfile -NonInteractive -EncodedCommand AAAA">pwsh -EncodedCommand</button>
+            <button type="button" class="chip" data-sample="git push origin main">git push</button>
+            <button type="button" class="chip" data-sample="python a.py &amp; calc">python a.py &amp; calc</button>
+          </div>
+          <div class="form-grid">
+            <div class="field" style="grid-column: span 2;">
+              <label for="simInput"><span class="lang-en">File path or shell command</span><span class="lang-pl">Ścieżka pliku lub komenda terminala</span></label>
+              <input id="simInput" type="text" value="powershell -NoProfile -NonInteractive -File test.ps1" />
+            </div>
+            <div class="field">
+              <label for="simPolicy"><span class="lang-en">Policy</span><span class="lang-pl">Polityka</span></label>
+              <select id="simPolicy">
+                <option value="strict">strict (allowlist + manual PS)</option>
+                <option value="default">default</option>
+                <option value="readonly">readonly / --plan</option>
+              </select>
+            </div>
+          </div>
+          <div class="checks" style="margin-bottom:0;">
+            <label><input type="checkbox" id="simTurbo" checked /> <span class="lang-en">TURBO mode enabled</span><span class="lang-pl">Włączony tryb TURBO</span></label>
+          </div>
+          <div id="simResult" class="verdict"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span><strong>harness-ai v4.6.0</strong> · MIT License · Zero external CDNs or trackers.</span>
+    <span>
+      <a href="https://github.com/damiantomczyszyn/harness-ai" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/docs/CLI_REFERENCE.md" target="_blank" rel="noopener">CLI Reference</a> ·
+      <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> ·
+      <a href="https://github.com/damiantomczyszyn/harness-ai/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

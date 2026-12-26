@@ -1,0 +1,34 @@
+# Środowiska Python i cache
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logi, raporty i dane lokalne harnessa
+*.log
+*_probe.json
+.web_agent_harness/
+dashboard.html
+compare.html
+raport.csv
+ostatnia_sesja.md
+*.harness-report.html
+profiles.json.bak
+*.patch
+dual_report.md
+*_dual_report.md
+
+# Katalogi testowe użytkownika (nie modyfikowane i nie śledzone w głównym repo)
+sandbox/
+sandbox2/
+
+# Zbudowane paczki lokalnej wtyczki VS Code (.vsix)
+vscode-extension/dist/
+*.vsix

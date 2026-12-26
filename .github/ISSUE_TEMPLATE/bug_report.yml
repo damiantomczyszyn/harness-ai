@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a bug in the Python CLI, VS Code extension, or DOM selectors
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Full Python CLI (main)
+        - Minimal 1-file Python (minimal-qwen)
+        - Standalone VS Code Extension (.vsix)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version & Python / Node environment
+      placeholder: "e.g. v4.6.0, Python 3.13, Windows 11, Edge 159"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of what happened vs. what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Command run (with sensitive paths or tokens redacted) and relevant output.
+    validations:
+      required: true

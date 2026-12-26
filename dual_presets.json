@@ -1,0 +1,51 @@
+{
+  "_comment": "Gotowe konfiguracje (presety) dla trybu Dual-Chat v3.1 (--dual-preset / harness.ps1 dual <projekt> --preset NAZWA). Mozesz tu dopisac wlasne konfiguracje, np. z konkretnymi URL-ami lub dwoma oknami CDP (judge_cdp).",
+  "deepseek-dual": {
+    "description": "2 osobne nowe karty w DeepSeek (Developer + Sędzia/Tester)",
+    "dev_profile": "deepseek",
+    "judge_profile": "deepseek",
+    "tab_mode": "new",
+    "prompt_style": "standard",
+    "max_rounds": 3
+  },
+  "qwen-dual": {
+    "description": "2 osobne nowe karty w hostowanym Qwen 3.8 (Developer + Sędzia/Tester, kompaktowy prompt)",
+    "dev_profile": "qwen",
+    "judge_profile": "qwen",
+    "tab_mode": "new",
+    "prompt_style": "compact",
+    "max_rounds": 3
+  },
+  "openwebui-dual": {
+    "description": "2 osobne nowe karty w Open WebUI Docker (Developer + Sędzia/Tester)",
+    "dev_profile": "openwebui",
+    "judge_profile": "openwebui",
+    "tab_mode": "new",
+    "prompt_style": "compact",
+    "max_rounds": 3
+  },
+  "deepseek-gemini": {
+    "description": "DeepSeek jako Developer + Google Gemini jako niezależny Sędzia/Tester",
+    "dev_profile": "deepseek",
+    "judge_profile": "gemini",
+    "tab_mode": "new",
+    "prompt_style": "standard",
+    "max_rounds": 3
+  },
+  "qwen-gemini": {
+    "description": "Lokalny Qwen jako Developer + Google Gemini jako niezależny Sędzia/Tester",
+    "dev_profile": "qwen",
+    "judge_profile": "gemini",
+    "tab_mode": "new",
+    "prompt_style": "compact",
+    "max_rounds": 3
+  },
+  "gemini-dual": {
+    "description": "2 osobne nowe karty w Google Gemini (Developer + Sędzia/Tester)",
+    "dev_profile": "gemini",
+    "judge_profile": "gemini",
+    "tab_mode": "new",
+    "prompt_style": "standard",
+    "max_rounds": 3
+  }
+}

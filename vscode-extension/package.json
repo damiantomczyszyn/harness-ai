@@ -1,0 +1,265 @@
+{
+  "name": "harness-ai-vscode",
+  "displayName": "Harness AI — Local Web-Chat Agent (Qwen / DeepSeek / Gemini)",
+  "description": "100% lokalna, zero-zależnościowa integracja harness-ai z VS Code: wbudowany silnik Standalone Native (0 Python, 0 .venv, 1 plik .vsix) ORAZ pełny otwarty harness Python CLI (Minimal Qwen, Single-Chat, Dual-Chat --until-approved, Copilot Diff + CodeLens).",
+  "version": "4.6.0",
+  "publisher": "harness-ai",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Testing"
+  ],
+  "keywords": [
+    "qwen",
+    "deepseek",
+    "gemini",
+    "local-ai",
+    "cdp",
+    "agent-harness"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "harness-ai",
+          "title": "Harness AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "harness-ai": [
+        {
+          "type": "webview",
+          "id": "harnessAi.controlPanel",
+          "name": "Panel sterowania"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "harnessAi.quickMenu",
+        "title": "Harness AI: Szybkie menu akcji"
+      },
+      {
+        "command": "harnessAi.runNativeSingle",
+        "title": "Harness AI: Standalone Native — Single-Chat (0 Python, 0 .venv)"
+      },
+      {
+        "command": "harnessAi.runNativeDual",
+        "title": "Harness AI: Standalone Native — Dual-Chat DEV + Sędzia (0 Python)"
+      },
+      {
+        "command": "harnessAi.stopNativeAgent",
+        "title": "Harness AI: Zatrzymaj uruchomionego agenta Native"
+      },
+      {
+        "command": "harnessAi.openNativeLogs",
+        "title": "Harness AI: Pokaż logi silnika Native (Output)"
+      },
+      {
+        "command": "harnessAi.runMiniApprove",
+        "title": "Harness AI: Minimal Qwen — tryb ZATWIERDZANIA (approve)"
+      },
+      {
+        "command": "harnessAi.runMiniTurbo",
+        "title": "Harness AI: Minimal Qwen — tryb TURBO"
+      },
+      {
+        "command": "harnessAi.runSingle",
+        "title": "Harness AI: Pełny Harness — Single-Chat"
+      },
+      {
+        "command": "harnessAi.runDual",
+        "title": "Harness AI: Pełny Harness — Dual-Chat (--until-approved + Auto-Commit)"
+      },
+      {
+        "command": "harnessAi.copilotProposeFile",
+        "title": "Harness AI: Podpowiedź zmian tylko dla tego pliku (Diff + akceptacja bloków)"
+      },
+      {
+        "command": "harnessAi.fixSelection",
+        "title": "Harness AI: Popraw zaznaczony kod (Full Single-Chat)"
+      },
+      {
+        "command": "harnessAi.fixSelectionMiniApprove",
+        "title": "Harness AI: Popraw zaznaczony kod (Minimal Qwen — Approve)"
+      },
+      {
+        "command": "harnessAi.fixSelectionMiniTurbo",
+        "title": "Harness AI: Popraw zaznaczony kod (Minimal Qwen — Turbo)"
+      },
+      {
+        "command": "harnessAi.fixDiagnostics",
+        "title": "Harness AI: Napraw błędy z panelu Problems (bieżący plik)"
+      },
+      {
+        "command": "harnessAi.acceptHunk",
+        "title": "Harness AI: Zaakceptuj ten blok zmiany"
+      },
+      {
+        "command": "harnessAi.rejectHunk",
+        "title": "Harness AI: Odrzuć ten blok zmiany"
+      },
+      {
+        "command": "harnessAi.acceptFileProposal",
+        "title": "Harness AI: Zaakceptuj wszystkie zmiany w pliku"
+      },
+      {
+        "command": "harnessAi.rejectFileProposal",
+        "title": "Harness AI: Odrzuć wszystkie zmiany w pliku"
+      },
+      {
+        "command": "harnessAi.openProposalDiff",
+        "title": "Harness AI: Otwórz podgląd Diff proponowanych zmian"
+      },
+      {
+        "command": "harnessAi.initProject",
+        "title": "Harness AI: Inicjalizuj projekt (.harness.json + CRITERIA.md)"
+      },
+      {
+        "command": "harnessAi.launchBrowser",
+        "title": "Harness AI: Uruchom Edge z CDP (127.0.0.1:9222)"
+      },
+      {
+        "command": "harnessAi.checkDom",
+        "title": "Harness AI: Sprawdź selektory DOM czatu (--check)"
+      },
+      {
+        "command": "harnessAi.doctor",
+        "title": "Harness AI: Diagnostyka środowiska (Doctor)"
+      },
+      {
+        "command": "harnessAi.compliance",
+        "title": "Harness AI: Sprawdź zależności i licencje (Compliance)"
+      },
+      {
+        "command": "harnessAi.openDashboard",
+        "title": "Harness AI: Wygeneruj i otwórz Dashboard statystyk (HTML)"
+      },
+      {
+        "command": "harnessAi.openCriteria",
+        "title": "Harness AI: Otwórz / utwórz CRITERIA.md"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "harnessAi.editorSubmenu",
+        "label": "Harness AI"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "harnessAi.editorSubmenu",
+          "group": "navigation@99"
+        }
+      ],
+      "harnessAi.editorSubmenu": [
+        {
+          "command": "harnessAi.copilotProposeFile",
+          "group": "0_copilot"
+        },
+        {
+          "command": "harnessAi.fixSelectionMiniApprove",
+          "group": "1_mini"
+        },
+        {
+          "command": "harnessAi.fixSelectionMiniTurbo",
+          "group": "1_mini"
+        },
+        {
+          "command": "harnessAi.fixSelection",
+          "group": "2_full"
+        },
+        {
+          "command": "harnessAi.fixDiagnostics",
+          "group": "2_full"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Harness AI",
+      "properties": {
+        "harnessAi.repoPath": {
+          "type": "string",
+          "default": "",
+          "description": "Opcjonalna ścieżka do lokalnego repozytorium Python harness-ai (nie wymagana dla trybu Standalone Native; wymagana tylko dla silników Python CLI)."
+        },
+        "harnessAi.defaultEngine": {
+          "type": "string",
+          "enum": ["native-single", "native-dual", "minimal", "full-single", "full-dual"],
+          "default": "native-single",
+          "description": "Domyślny silnik w panelu bocznym: native-single / native-dual (0 Pythona, wbudowane w .vsix) lub minimal / full-single / full-dual (otwarty kod Python CLI)."
+        },
+        "harnessAi.approvalMode": {
+          "type": "string",
+          "enum": ["approve", "turbo", "copilot-review", "plan"],
+          "default": "approve",
+          "description": "Tryb zatwierdzania: approve (ręcznie), turbo (autonomia w sandboxie; PowerShell w strict nadal pyta), copilot-review (Diff + CodeLens), plan (tylko analiza i plan krok po kroku bez zapisu)."
+        },
+        "harnessAi.defaultProfile": {
+          "type": "string",
+          "enum": ["qwen", "deepseek", "gemini", "openwebui", "webui"],
+          "default": "qwen",
+          "description": "Domyślny profil web-chatu (np. qwen, deepseek, gemini, openwebui)."
+        },
+        "harnessAi.qwenUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Opcjonalny adres URL instancji Qwen 3.8 (nadpisuje profiles.json)."
+        },
+        "harnessAi.dualPreset": {
+          "type": "string",
+          "enum": ["qwen-dual", "deepseek-dual", "deepseek-gemini", "qwen-gemini", "openwebui-dual", "gemini-dual"],
+          "default": "deepseek-dual",
+          "description": "Domyślny preset Dual-Chat (Developer + Sędzia/Tester)."
+        },
+        "harnessAi.cmdPolicy": {
+          "type": "string",
+          "enum": ["strict", "default", "readonly"],
+          "default": "strict",
+          "description": "Polityka komend w sandboxie (strict: lista dozwolonych narzędzi, PowerShell zawsze wymaga ręcznej zgody)."
+        },
+        "harnessAi.cdpUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:9222",
+          "description": "Lokalny adres CDP przeglądarki Edge/Chrome (wyłącznie 127.0.0.1)."
+        },
+        "harnessAi.allowPwsh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Zezwól na kontrolowany PowerShell (-NoProfile -NonInteractive -File .ps1; w strict zawsze z ręczną zgodą)."
+        },
+        "harnessAi.autoVerify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Bramka pre-done (--auto-verify) w pełnym trybie Single-Chat."
+        },
+        "harnessAi.untilApproved": {
+          "type": "boolean",
+          "default": true,
+          "description": "Wieczna pętla --until-approved w trybie Dual-Chat."
+        },
+        "harnessAi.autoCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatyczne bezpieczne commity etapowe Git (--auto-commit)."
+        },
+        "harnessAi.autoCommitBranch": {
+          "type": "string",
+          "default": "harness/work",
+          "description": "Gałąź robocza dla --auto-commit (tworzy się automatycznie w repo Git)."
+        }
+      }
+    }
+  }
+}

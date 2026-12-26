@@ -1,0 +1,56 @@
+name: CI — Tests & Offline VSIX Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependency (playwright)
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Compile all Python files with warnings as errors
+        shell: pwsh
+        run: |
+          $pyFiles = Get-ChildItem -Recurse -Filter *.py | Where-Object { $_.FullName -notmatch '\\(\.venv|__pycache__)\\' } | ForEach-Object { $_.FullName }
+          python -W error -m py_compile @pyFiles
+
+      - name: Run Python unit & integration tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run VS Code extension Node.js syntax & unit tests
+        shell: pwsh
+        run: |
+          node --check vscode-extension/extension.js
+          node --check vscode-extension/command_builder.js
+          node --check vscode-extension/review_engine.js
+          node --check vscode-extension/native/cdp_client.js
+          node --check vscode-extension/native/sandbox.js
+          node --check vscode-extension/native/agent_runner.js
+          node vscode-extension/test_extension.js
+
+      - name: Build offline VSIX package (0 npm)
+        run: python vscode-extension/build_vsix.py
+
+      - name: Run compliance & license audit
+        run: python web_agent_harness.py --compliance-audit

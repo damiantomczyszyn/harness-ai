@@ -1,0 +1,444 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "harness: Start Edge/Chrome (CDP 9222)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--launch-browser",
+        "--profile",
+        "${input:harnessProfile}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Check CDP & DOM",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--profile",
+        "${input:harnessProfile}",
+        "--check"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Doctor (diagnostyka środowiska i narzędzi)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--doctor"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Probe DOM (wykryj selektory)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--profile",
+        "${input:harnessProfile}",
+        "--probe"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Uruchom agenta na bieżącym projekcie",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--profile",
+        "${input:harnessProfile}",
+        "--cmd-policy",
+        "${input:harnessCmdPolicy}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "harness: Uruchom agenta (PowerShell --allow-pwsh)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--profile",
+        "${input:harnessProfile}",
+        "--lang",
+        "powershell",
+        "--allow-pwsh"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "harness: Dual-Chat v3.1 — 2 karty (ten sam profil lub wybór kart --pick-tabs)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--dual",
+        "--profile",
+        "${input:harnessProfile}",
+        "--judge-profile",
+        "${input:harnessProfile}",
+        "--pick-tabs",
+        "--cmd-policy",
+        "${input:harnessCmdPolicy}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "harness: Dual-Chat DO ZATWIERDZENIA (--until-approved --auto-commit)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--dual",
+        "--profile",
+        "${input:harnessProfile}",
+        "--judge-profile",
+        "${input:harnessProfile}",
+        "--pick-tabs",
+        "--until-approved",
+        "--auto-commit",
+        "--cmd-policy",
+        "${input:harnessCmdPolicy}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "harness: Sprawdzenie zależności i licencji (--compliance-audit)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--compliance-audit"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Kreator konfiguracji Dual-Chat / Single (--wizard)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--wizard"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "harness: Konfiguracja — efektywne ustawienia (--config-show)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--config-show"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Waliduj całą konfigurację (--validate-config)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--validate-config"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Pokaż otwarte karty CDP (--list-tabs)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--list-tabs"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Live Smoke Dual-Chat v3.1 (PowerShell + Python, 2 karty tego samego profilu)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/smoke_live.py",
+        "--dual",
+        "--scenario",
+        "ps-py-dual",
+        "--profile",
+        "${input:harnessProfile}",
+        "--judge-profile",
+        "${input:harnessProfile}",
+        "--tab-mode",
+        "new",
+        "--record-stats"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Live Smoke Test (bugfix na kopii sandbox/)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/smoke_live.py",
+        "--profile",
+        "${input:harnessProfile}",
+        "--scenario",
+        "bugfix"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Live Smoke Test C#/.NET (csharp-bugfix)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/smoke_live.py",
+        "--profile",
+        "${input:harnessProfile}",
+        "--scenario",
+        "csharp-bugfix"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Statystyki sesji (--stats)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--stats"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Lista ostatnich sesji (--sessions / --resume)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--sessions"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Dashboard HTML ze statystykami (--stats-html)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--stats-html",
+        "dashboard.html"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Dziennik audytu (--audit)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--audit",
+        "30"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Waliduj profile (--validate-profiles)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "--validate-profiles"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Utwórz .harness.json w bieżącym projekcie",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "${workspaceFolder}/web_agent_harness.py",
+        "${workspaceFolder}",
+        "--init-project-config",
+        "--profile",
+        "${input:harnessProfile}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "harness: Testy jednostkowe harness-ai",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "harness: Testy E2E na bezgłowym Edge CDP (offline)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "unittest",
+        "tests.test_real_cdp_e2e",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HARNESS_REAL_CDP_TESTS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "harnessProfile",
+      "type": "pickString",
+      "description": "Wybierz profil web-chatu AI",
+      "options": [
+        "deepseek",
+        "gemini",
+        "openwebui",
+        "qwen",
+        "webui"
+      ],
+      "default": "deepseek"
+    },
+    {
+      "id": "harnessCmdPolicy",
+      "type": "pickString",
+      "description": "Polityka bezpieczeństwa komend",
+      "options": [
+        "default",
+        "strict",
+        "readonly"
+      ],
+      "default": "default"
+    }
+  ]
+}
