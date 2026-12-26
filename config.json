@@ -1,0 +1,25 @@
+{
+  "domain": "chat.local",
+  "url": "",
+  "cdp_url": "http://127.0.0.1:9222",
+  "mode": "approve",
+  "strict": true,
+  "allow_pwsh": false,
+  "continuous_loop": false,
+  "max_improve_rounds": 3,
+  "max_steps": 15,
+  "max_output_chars": 6000,
+  "stability_seconds": 3.0,
+  "response_timeout": 300.0,
+  "turn_delay": 0.5,
+  "selectors": {
+    "input_selector": "textarea, [contenteditable='true'], [role='textbox']",
+    "send_button_selector": "button[type='submit'], button[aria-label*='Send' i], button[aria-label*='Wyślij' i]",
+    "assistant_msg_selector": ".markdown-body, .markdown-prose, #response-content-container, .message-content, .prose, .ds-markdown, [data-role='assistant']",
+    "stop_button_selector": "button[aria-label*='Stop' i], button[aria-label*='Zatrzymaj' i]",
+    "code_block_selector": "pre",
+    "thinking_selector": "details, .thinking, .thought, .reasoning, model-thoughts, [class*='think']",
+    "frame_selector": "",
+    "input_type": "auto"
+  }
+}
